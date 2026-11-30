@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+api key.txt
+*.p12
+*.jks
+*.keystore
+*.apk
+*.exe
+release/
+work/android-tools/
+wordsteps_cache*

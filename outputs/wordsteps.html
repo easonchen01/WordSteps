@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7f4">
+<title>词间 · 英语单词学习</title>
+<link rel="stylesheet" href="wordsteps.css">
+<script defer src="wordsteps.js"></script>
+</head>
+<body><div class="app"><header class="top"><div class="brand"><span class="brand-sign" aria-hidden="true">词</span><span>词间</span></div><div class="top-right"><span id="todayLabel"></span></div></header>
+<div class="layout"><aside class="sidebar" id="vocabularySection" aria-label="词库与单词目录"><div class="section-label">学习空间</div><div class="navitem active"><span class="navicon">▤</span>今日学习<span class="navcount" id="navTotal">0</span></div><div class="navitem"><span class="navicon">◷</span>复习计划<span class="navcount" id="navKnown">0</span></div><div class="section-label" style="margin-top:31px">词库</div><div class="list-row"><i class="dot"></i>全部单词<span class="navcount" id="listTotal">0</span></div><div class="list-row"><i class="dot orange"></i>学习中<span class="navcount" id="listLearning">0</span></div><div class="list-row"><i class="dot gray"></i>已掌握<span class="navcount" id="listKnown">0</span></div><div class="word-list-heading">单词目录 <span id="wordListCount">0</span></div><div id="unreadWordTools" class="unread-word-tools" hidden><span id="unreadWordCount"></span><button type="button" class="btn" id="nextUnreadWord">下一个未浏览 →</button></div><div class="word-list-tools" id="wordListTools" hidden></div><div class="word-list" id="wordList"></div></aside>
+<main class="main"><div class="heading"><div class="heading-title"><h1>今日学习</h1><p id="currentProjectLabel"></p></div><div class="heading-actions"><button class="btn" id="exportBtn"><span>↥</span> 导出 Word</button><button class="btn danger" id="resetBtn"><span>⌫</span> 清空词库</button><button class="btn" id="repairListBtn"><span>✧</span> AI 校正词表</button><button class="btn" id="generateBtn"><span>✦</span> AI 补全</button><button class="btn primary" id="openImport"><span>＋</span> 导入单词</button></div></div>
+<nav class="small-screen-nav" aria-label="学习页面跳转"><a href="#vocabularySection">单词目录 ↓</a><a href="#projectSection">项目区 ↓</a></nav><div id="aiStatus" role="status" style="display:none"></div>
+<div class="study-progress-panel">
+  <div class="progress-wrap"><div class="progress-copy"><strong id="progressCount">0 / 0</strong> 今日进度</div><div class="progress-track" id="learningProgress" role="progressbar" aria-label="今日浏览进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progressFill" style="width:0%"></div></div><div class="progress-percent" id="progressPct">0%</div></div>
+  <div class="progress-wrap total-progress">
+    <div class="progress-copy"><strong id="totalProgressCount">0 / 0</strong> 总学习进度</div>
+    <div class="progress-track" id="totalLearningProgress" role="progressbar" aria-label="总学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="totalProgressFill" style="width:0%"></div></div>
+    <div class="progress-percent" id="totalProgressPct">0%</div>
+  </div>
+</div>
+<section id="passagePanel" class="card small-card" style="margin-bottom:16px" hidden><h2 style="font-size:18px;margin:0">项目短文</h2><div id="passageStatus" role="status"></div><button type="button" class="btn" id="passageTranslation" hidden></button><div id="passageBody"></div><small id="passageWords"></small></section><div id="content"></div></main></div><section class="usage-panel" aria-label="本次 Token 用量"><h2>本次 Token 用量</h2><div class="usage-table-wrap"><table class="usage-table"><thead><tr><th>统计</th><th>输入 Token</th><th>输出 Token</th><th>缓存命中</th><th>缓存未命中</th><th>总计 Token</th><th>估算费用 USD</th></tr></thead><tbody><tr><th>最近一次请求</th><td id="usageLastInput">—</td><td id="usageLastOutput">—</td><td id="usageLastHit">—</td><td id="usageLastMiss">—</td><td id="usageLastTotal">—</td><td id="usageLastCost">—</td></tr><tr><th>本次会话累计</th><td id="usageSumInput">0</td><td id="usageSumOutput">0</td><td id="usageSumHit">0</td><td id="usageSumMiss">0</td><td id="usageSumTotal">0</td><td id="usageSumCost">0.000000</td></tr></tbody></table></div><p class="usage-note">费用按 API 用量及当前模型官方单价估算；峰时按北京时间工作日 9:00–12:00、14:00–18:00 计算，不自动识别中国法定节假日。缓存可跨重启复用，最终账单以 DeepSeek 控制台为准。</p></section></div>
+<dialog class="app-dialog" id="actionDialog" aria-labelledby="actionTitle" aria-describedby="actionDescription">
+  <form method="dialog">
+    <h2 id="actionTitle"></h2>
+    <p id="actionDescription"></p>
+    <div class="dialog-estimate" id="actionEstimate" hidden>
+      <span>预计费用</span><strong id="actionCost"></strong>
+    </div>
+    <p class="dialog-note" id="actionNote" hidden></p>
+    <label id="actionField" hidden>项目名称
+      <input id="actionInput" type="text" maxlength="50" autocomplete="off">
+    </label>
+    <p id="actionError" class="dialog-error" role="status" hidden></p>
+    <div class="modal-actions">
+      <button type="button" class="btn" value="cancel" autofocus>取消</button>
+      <button type="submit" class="btn primary" value="accept"></button>
+    </div>
+  </form>
+</dialog>
+<dialog class="app-dialog" id="splitProjectDialog" aria-labelledby="splitProjectTitle">
+  <form>
+    <h2 id="splitProjectTitle">拆分当前项目</h2>
+    <label for="splitProjectSize">每个小项目最多几个单词</label>
+    <input id="splitProjectSize" type="number" min="1" step="1" required autofocus>
+    <p id="splitProjectPreview" aria-live="polite"></p><p>大项目会保留完整词表。父子项目共用词条内容，学习进度分别记录。</p>
+    <p id="splitProjectPassageNote" hidden>原项目的短文会留在大项目里。</p>
+    <div class="modal-actions">
+      <button type="button" class="btn" onclick="this.closest('dialog').close()">取消</button>
+      <button type="submit" class="btn primary">拆分项目</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="app-dialog" id="renameChildrenDialog" aria-labelledby="renameChildrenTitle">
+  <form>
+    <h2 id="renameChildrenTitle">批量改名子项目</h2>
+    <label for="renameChildrenBase">统一名称</label>
+    <input id="renameChildrenBase" type="text" maxlength="50" required autofocus aria-describedby="renameChildrenNote">
+    <p id="renameChildrenNote">按当前顺序在名称前加编号。预览中会显示每个子项目的新名称。</p>
+    <ul id="renameChildrenPreview" aria-label="子项目改名预览"></ul>
+    <p id="renameChildrenStatus" role="status" hidden></p>
+    <div class="modal-actions">
+      <button type="button" class="btn" onclick="this.closest('dialog').close()">取消</button>
+      <button type="submit" class="btn primary">保存名称</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="app-dialog" id="modalBg" aria-labelledby="importTitle"><button class="modal-close" id="closeModal" type="button" aria-label="关闭" autofocus>×</button><h2 id="importTitle">导入你的单词表</h2><p>支持 Excel（.xlsx）、Word（.docx）、CSV、TSV 或 TXT 文件。只导入单词也可以，其他学习内容可以稍后逐词补充。</p><label class="drop" for="fileInput"><b>↑</b>点击选择词表文件<br><small>XLSX · DOCX · CSV · TSV · TXT</small><input id="fileInput" type="file" accept=".xlsx,.docx,.csv,.tsv,.txt,text/csv,text/plain"></label><div class="project-name-field"><label for="projectNameInput">单词表项目名称</label><input id="projectNameInput" type="text" maxlength="50" placeholder="例如：英语阅读第 3 篇"></div><div class="project-name-hint">留空会导入当前项目；填写新名称可创建项目，填写已有名称则导入该项目。项目之间互不合并。</div><div class="format">推荐表头：word, phonetic, meaning, definition, example, translation<br>也支持：单词, 音标, 释义, 英文解释, 例句, 例句翻译</div><div class="modal-actions"><button class="btn" id="cancelImport">取消</button><button class="btn primary" id="sampleBtn">使用示例词表</button></div></dialog><div class="toast" id="toast"></div>
+<dialog class="app-dialog" id="editBg" aria-labelledby="editTitle"><button class="modal-close" id="closeEdit" type="button" aria-label="关闭" autofocus>×</button><h2 id="editTitle">编辑单词内容</h2><p>为这个单词补充语境与解释，修改会自动保存在本机。</p><div id="editFields"></div><div class="modal-actions"><button class="btn" id="cancelEdit">取消</button><button class="btn primary" id="saveEdit">保存内容</button></div></dialog>
+
+</body></html>

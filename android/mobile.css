@@ -1,0 +1,32 @@
+.android-app .top-right {gap:8px}
+.android-app .top-right .btn {min-height:36px}
+.settings-key-field {display:flex;align-items:stretch;gap:8px;margin-top:6px}
+.settings-key-field input {flex:1;min-width:0;margin:0}
+.settings-key-field .btn {flex:none;min-width:56px}
+.settings-key-status {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;color:var(--muted);font-size:12px}
+.settings-remove {border:0;background:none;padding:6px 0;min-height:44px;color:#973d32;font:inherit;cursor:pointer}
+@media (max-width:760px) {
+  .android-app {
+    --nav-row-height:44px;
+    --nav-top-padding:4px;
+    --nav-bottom-padding:max(4px,env(safe-area-inset-bottom,0px));
+    --nav-border-width:1px;
+    --nav-height:calc(var(--nav-row-height) + var(--nav-top-padding) + var(--nav-bottom-padding) + var(--nav-border-width));
+  }
+  .android-app body {padding-bottom:calc(var(--nav-height) + 16px)}
+  .android-app .small-screen-nav {
+    position:fixed;inset:auto 0 0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);
+    gap:0;margin:0;background:var(--white);border-top:var(--nav-border-width) solid var(--line);
+    padding:var(--nav-top-padding) 10px var(--nav-bottom-padding);
+  }
+  .android-app .small-screen-nav a {
+    display:grid;place-items:center;min-height:var(--nav-row-height);text-decoration:none;font-size:13px;
+  }
+  .android-app .toast {
+    bottom:calc(var(--nav-height) + 12px);z-index:4;
+    width:max-content;max-width:calc(100% - 32px);
+    overflow-wrap:anywhere;text-align:center;line-height:1.45;
+  }
+  .android-app .word-quick-actions button {min-height:38px}
+  .android-app input.searchbox {font-size:16px}
+}
