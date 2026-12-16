@@ -16,6 +16,7 @@ APP_FILES = ("wordsteps.html", "wordsteps.css", "wordsteps.js", "wordsteps_serve
 PORTABLE_PORT = 8766
 SKIP = {"__pycache__", "site-packages", "test", "tests", "ensurepip", "idlelib", "tkinter", "turtledemo"}
 EXTENSIONS = (
+    "_sqlite3.pyd", "sqlite3.dll",
     "_socket.pyd", "select.pyd", "_ssl.pyd", "_hashlib.pyd", "_decimal.pyd", "_queue.pyd",
     "_elementtree.pyd", "pyexpat.pyd", "unicodedata.pyd", "_bz2.pyd", "_lzma.pyd",
     "libcrypto-3.dll", "libssl-3.dll",
@@ -35,7 +36,7 @@ def build_payload(path):
             relative = item.relative_to(PYTHON)
             if item.suffix == ".py" and not SKIP.intersection(relative.parts):
                 zip_file.write(item, relative.as_posix())
-        for name in APP_FILES:
+        for name in (*APP_FILES, "desktop_storage.js"):
             file = ROOT / "outputs" / name
             if name == "wordsteps.js":
                 script = file.read_text(encoding="utf-8")

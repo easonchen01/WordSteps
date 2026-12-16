@@ -40,6 +40,9 @@ def prompts():
         out[label] = values[0]
         if label == "passage":
             out["translate-passage"] = values[1]
+    for label, prompt in out.items():
+        if "json" not in prompt.lower():
+            raise ValueError(f"{label}: JSON output requires an explicit JSON instruction")
     return json.dumps(out, ensure_ascii=False)
 
 

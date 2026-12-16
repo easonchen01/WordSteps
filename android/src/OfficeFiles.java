@@ -52,9 +52,17 @@ final class OfficeFiles {
 
     private static String text(Element node, String tag) {
         if (node == null) return "";
-        NodeList parts = node.getElementsByTagNameNS("*", tag);
+        NodeList parts = node.getElementsByTagNameNS("*", "*");
         StringBuilder result = new StringBuilder();
-        for (int i=0; i<parts.getLength(); ++i) result.append(parts.item(i).getTextContent());
+        for (int i=0; i<parts.getLength(); ++i) {
+            Node part = parts.item(i);
+            String name = part.getLocalName();
+            if (tag.equals(name)) result.append(part.getTextContent());
+            else if (W.equals(part.getNamespaceURI())) {
+                if ("br".equals(name) || "cr".equals(name)) result.append('\n');
+                if ("tab".equals(name)) result.append('\t');
+            }
+        }
         return result.toString().trim();
     }
 
@@ -85,8 +93,10 @@ final class OfficeFiles {
             Matcher match = numbered.matcher(line);
             if (kind.equals("Heading1") && match.matches()) headings.put(new JSONArray().put(match.group(1)));
             if (!kind.startsWith("Heading") && !kind.endsWith("Title") && !kind.equals("Subtitle")) {
-                line = line.replaceFirst("^\\s*(?:[-•▪]\\s+|\\d+[.)、]\\s*)", "");
-                if (!line.isEmpty()) words.put(new JSONArray().put(line));
+                for (String segment : line.split("\\r?\\n")) {
+                    String value = segment.replaceFirst("^\\s*(?:[-•▪]\\s+|\\d+[.)、]\\s*)", "").trim();
+                    if (!value.isEmpty()) words.put(new JSONArray().put(value));
+                }
             }
         }
         return wordsteps && headings.length() > 0 ? headings : words;
